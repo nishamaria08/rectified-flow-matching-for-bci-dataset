@@ -24,7 +24,7 @@ The aim is not only to compare performance, but to understand the **strengths an
 ## Model Architecture
 ![RFM+GAN Architecture](assets/rfmgan.png)
 
-The proposed model integrates **Rectified Flow Matching (RFM)** with an adversarial refinement stage in order to jointly model structural consistency and visual realism.
+The proposed model integrates **Rectified Flow Matching (RFM)** with an **adversarial refinement** stage in order to jointly model structural consistency and visual realism.
 
 The architecture is composed of two sequential components.
 
