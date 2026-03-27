@@ -35,7 +35,7 @@ Second, the output of the RFM module is passed to an **adversarial refinement st
 The overall training objective combines complementary losses:
 - a **flow matching loss**, which enforces structural alignment between H&E and IHC  
 - an **adversarial loss**, which promotes distributional realism  
-- a **perceptual loss (LPIPS)**, which improves visual similarity at a feature level  
+- a **perceptual loss**, which improves visual similarity at a feature level  
 
 This design allows the model to leverage the stability and structure of flow-based learning while compensating for its lack of realism through adversarial supervision.
 
