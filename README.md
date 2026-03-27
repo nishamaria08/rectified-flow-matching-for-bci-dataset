@@ -41,7 +41,7 @@ The pipeline consists of two main components:
 
 ### Architecture Diagram
 
-![RFM+GAN Architecture](assets/rfmgan_architecture.pdf)
+![RFM+GAN Architecture](assets/rfmgan.png)
 
 ---
 
