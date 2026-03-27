@@ -12,64 +12,42 @@ This project investigates whether it is possible to **predict IHC images directl
 
 We study this problem through a comparative analysis of different generative modelling paradigms:
 
-- **Pix2Pix** — a conditional GAN baseline for paired image translation  
-- **ASP** — a contrastive learning-based method designed for histopathology  
-- **Rectified Flow Matching (RFM)** — a flow-based approach modelling continuous transformations  
-- **RFM + GAN (proposed)** — a hybrid model combining flow-based supervision with adversarial refinement  
+| Method | Description |
+|--------|-------------|
+| **Pix2Pix** | Conditional GAN baseline for paired image-to-image translation |
+| **ASP** | Contrastive learning-based method designed for histopathology |
+| **Rectified Flow Matching (RFM)** | Flow-based approach modelling continuous transformations |
+| **RFM + GAN (proposed)** | Hybrid model combining flow-based supervision with adversarial refinement |
 
 The aim is not only to compare performance, but to understand the **strengths and limitations of each approach**, and how they relate to the underlying objectives of the task.
 
 ## Model Architecture
-
-### Overview
-
-The proposed model combines **Rectified Flow Matching (RFM)** with **adversarial refinement** to balance structural consistency and visual realism.
-
-The pipeline consists of two main components:
-
-1. **RFM Module**  
-   - Takes an H&E image as input  
-   - Learns a continuous transformation towards the corresponding IHC image  
-   - Provides strong structural alignment and stable training  
-
-2. **Adversarial Refinement (GAN)**  
-   - Takes the RFM output as input  
-   - Refines texture and staining patterns  
-   - Encourages outputs to match the distribution of real IHC images  
-
----
-
-### Architecture Diagram
-
 ![RFM+GAN Architecture](assets/rfmgan.png)
 
----
+The proposed model integrates **Rectified Flow Matching (RFM)** with an adversarial refinement stage in order to jointly model structural consistency and visual realism.
 
-### Description
+The architecture is composed of two sequential components.
 
-- The RFM module models the transformation as a **deterministic trajectory** between source (H&E) and target (IHC)
-- The GAN discriminator is trained to distinguish:
-  - real IHC images  
-  - generated IHC images (from RFM)
+First, the **RFM module** takes an H&E image as input and learns a continuous mapping towards the corresponding IHC image. This mapping is formulated as a deterministic trajectory between the source and target domains, which encourages stable training and preserves the underlying tissue morphology.
 
-- The final objective combines:
-  - **flow matching loss** (structure)
-  - **adversarial loss** (realism)
-  - **perceptual loss (LPIPS)** (visual similarity)
+Second, the output of the RFM module is passed to an **adversarial refinement stage**. A discriminator is trained to distinguish between real IHC images and generated outputs, while the generator refines the RFM predictions to produce more realistic staining patterns and textures.
 
+The overall training objective combines complementary losses:
+- a **flow matching loss**, which enforces structural alignment between H&E and IHC  
+- an **adversarial loss**, which promotes distributional realism  
+- a **perceptual loss (LPIPS)**, which improves visual similarity at a feature level  
 
----
+This design allows the model to leverage the stability and structure of flow-based learning while compensating for its lack of realism through adversarial supervision.
+
 
 ## Key Insight
 
-The experiments reveal a consistent trade-off between:
+The experiments highlight a consistent trade-off between **structural fidelity** and **perceptual realism**. Flow-based models such as RFM are effective at preserving global morphology and maintaining structural consistency, whereas adversarial approaches are better suited to modelling realistic texture and staining patterns.
 
-- **Structural fidelity** (captured well by flow-based models such as RFM)  
-- **Perceptual realism** (captured well by adversarial training)  
+Although RFM provides a stable and well-structured mapping between H&E and IHC domains, it lacks the inductive bias necessary to reproduce realistic staining distributions. In contrast, GAN-based models improve visual realism but may introduce inconsistencies in the underlying tissue structure.
 
-While RFM provides a stable and structured mapping between H&E and IHC, it lacks the inductive bias required to generate realistic staining patterns. Conversely, GAN-based models improve realism but may compromise structural consistency.
+These observations motivate a hybrid approach that combines the strengths of both paradigms, using RFM to enforce structural alignment and adversarial refinement to enhance realism.
 
-This motivates the proposed hybrid approach which is combining **RFM for structure** with **GAN-based refinement for realism**
 
 ---
 
