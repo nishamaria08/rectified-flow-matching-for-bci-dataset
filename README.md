@@ -74,18 +74,21 @@ This motivates the proposed hybrid approach which is combining **RFM for structu
 ---
 
 ## Repository Structure
+```text
 he2ihc-breast-cancer/
-│
+├── RFM/
+│   ├── RFM.ipynb
+│   └── RFM_proxyexp.ipynb
+├── RFMandGAN/
+│   └── RFMandGAN.ipynb
+├── assets/
+│   └── rfmgan.png
 ├── baseline/
-│ ├── asp.ipynb
-│ └── pix2pix.ipynb
-│
-├── rfm/
-│ ├── rfm.ipynb
-│ └── rfm_proxyexp.ipynb
-│
-├── rfm_gan/
-│ └── (hybrid model)
+│   ├── ASP_Baseline.ipynb
+│   └── Pix2pix GAN.ipynb
+├── .gitignore
+└── README.md
+```
 
 ## Results Summary
 
